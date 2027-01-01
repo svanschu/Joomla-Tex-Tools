@@ -19,7 +19,6 @@ use Joomla\Event\Event;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Event\SubscriberInterface;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
 
 class JaTeX extends CMSPlugin implements SubscriberInterface
 {
@@ -136,24 +135,23 @@ class JaTeX extends CMSPlugin implements SubscriberInterface
      */
     private function replaceShortcodesMathjax()
     {
-        $mathjaxSource           = Uri::base() . "media/plg_jatex/js/mathjax/tex-mml-chtml.js";
-        $mathjaxSourceAttributes = array('id' => 'MathJax-script');
+        $wa = $this->getApplication()->getDocument()->getWebAssetManager();
 
-        if (strcmp($this->params->get('mathjaxcdn'), "cdn") == 0) {
-            $defaultCdn              = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
-            $mathjaxSourceAttributes = array('id' => 'MathJax-script', 'async' => 'async');
-
-            if (strcmp($this->params->get("mathjaxcdnsource"), "url") == 0) {
-                $mathjaxSource = $this->params->get('mathjax', $defaultCdn);
-            } else {
-                $mathjaxSource = $defaultCdn;
-            }
+        if ($this->params->get('mathjaxcdn') !== 'cdn') {
+            $wa->useScript('plg_jatex.mathjax');
+        } elseif ($this->params->get('mathjaxcdnsource') === 'url' && $this->params->get('mathjax')) {
+            $wa->registerAndUseScript(
+                'plg_jatex.mathjax.url',
+                $this->params->get('mathjax'),
+                [],
+                ['id' => 'MathJax-script', 'async' => true],
+                ['plg_jatex.mathjax.config']
+            );
+        } else {
+            $wa->useScript('plg_jatex.mathjax.cdn');
         }
 
         Factory::getDocument()
-            // Only (url, mime, defer, async) is depricated, we use only (url)
-            ->addScript(Uri::base() . "media/plg_jatex/js/jatex.js")
-            ->addScript($mathjaxSource, array(), $mathjaxSourceAttributes)
             ->addScriptDeclaration("
 		    function jatex() {
 		        var elements = document.querySelectorAll('.latex');
@@ -182,32 +180,11 @@ class JaTeX extends CMSPlugin implements SubscriberInterface
      */
     private function replaceShortcodesKatex()
     {
-        $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
+        $wa  = $this->getApplication()->getDocument()->getWebAssetManager();
+        $cdn = $this->params->get('katexcdn') === 'cdn' ? '.cdn' : '';
 
-        $cdn_local = $this->params->get('katexcdn');
-        if (strcmp($cdn_local, "local") == 0) {
-            $wa->useScript('plg_jatex.katex.js')
-                ->useStyle('plg_jatex.katex.css');
-        } else if (strcmp($cdn_local, "cdn") == 0) {
-            $cdn_uri = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
-
-            $wa->registerAndUseStyle(
-                'plg_jatex.katex.css.cdn',
-                uri: "{$cdn_uri}katex.min.css",
-                attributes: [
-                    'crossorigin' => 'anonymous',
-                    'integrity'   => 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+'
-                ]
-            )
-                ->registerAndUseScript(
-                    'plg_jatex.katex.js.cdn',
-                    uri: "{$cdn_uri}katex.min.js",
-                    attributes: [
-                        'crossorigin' => 'anonymous',
-                        'integrity'   => 'sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg'
-                    ]
-                );
-        }
+        $wa->useStyle('plg_jatex.katex.css' . $cdn)
+            ->useScript('plg_jatex.katex.js' . $cdn);
 
         $wa->useScript('plg_jatex.katexdo.js');
     }

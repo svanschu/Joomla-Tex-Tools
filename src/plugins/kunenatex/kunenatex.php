@@ -28,7 +28,7 @@ class plgKunenaKunenatex extends CMSPlugin
 
 	    if (strcmp($this->params->get('mathjaxcdn'), "cdn") == 0)
 	    {
-		    $defaultCdn              = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
+		    $defaultCdn              = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js";
 		    $mathjaxSourceAttributes = array('id' => 'MathJax-script', 'async' => 'async');
 
 		    if (strcmp($this->params->get("mathjaxcdnsource"), "url") == 0)
@@ -43,12 +43,20 @@ class plgKunenaKunenatex extends CMSPlugin
 
         // style to add button image
 	    /** @noinspection PhpDeprecationInspection */
-	    Factory::getDocument()
-		    ->addStyleDeclaration(".markItUpHeader .texbutton a { background-image: url(\"" . JURI::base(true) . "/plugins/kunena/kunenatex/images/tex.png\"); }")
-		    ->addScript("/media/plg_kunenatex/js/kunenatex.js")
-		    ->addScript($mathjaxSource, array(), $mathjaxSourceAttributes)
-	        // We need to add it in here already, because the BBcode parser is only loaded in a second request.
-	        ->addScript("/media/plg_kunenatex/js/katex.js");
+	    $document = Factory::getDocument();
+	    $document->addStyleDeclaration(".markItUpHeader .texbutton a { background-image: url(\"" . JURI::base(true) . "/plugins/kunena/kunenatex/images/tex.png\"); }");
+
+	    // katex.js: we need to add it in here already, because the BBcode parser is only loaded in a second request.
+	    $scripts = array("kunenatex.js", "katex.js");
+	    if ($this->params->get('mathjaxcdn') !== 'cdn')
+	    {
+		    $scripts[] = "mathjax-local.js";
+	    }
+	    foreach ($scripts as $script)
+	    {
+		    $document->addScript("/media/plg_kunenatex/js/" . $script);
+	    }
+	    $document->addScript($mathjaxSource, array(), $mathjaxSourceAttributes);
     }
 
     /*

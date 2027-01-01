@@ -1,0 +1,14 @@
+{
+  "name": "joomla-tex-tools",
+  "private": true,
+  "description": "Pins the JavaScript libraries shipped with the plugins, see dev/libraries.mjs",
+  "devDependencies": {
+    "@mathjax/mathjax-bbm-font-extension": "4.1.3",
+    "@mathjax/mathjax-bboldx-font-extension": "4.1.3",
+    "@mathjax/mathjax-dsfont-font-extension": "4.1.3",
+    "@mathjax/mathjax-mhchem-font-extension": "4.1.3",
+    "@mathjax/mathjax-newcm-font": "4.1.3",
+    "katex": "0.19.6",
+    "mathjax": "4.1.3"
+  }
+}

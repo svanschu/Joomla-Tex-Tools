@@ -21,6 +21,19 @@ defaults:
     working-directory: tex-tools
 
 jobs:
+  libraries:
+    name: libraries match package.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: tex-tools
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: node dev/libraries.mjs --check
+
   lint:
     name: php -l (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest

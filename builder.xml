@@ -95,6 +95,7 @@
         <copy todir="${builddir}/tmp/jatex/media/plg_jatex/js/" >
                 <fileset dir="${media}/katex">
                     <include name="katex*.js"/>
+                    <include name="katex.LICENSE.txt"/>
                 </fileset>
         </copy>
         <delete>

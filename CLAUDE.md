@@ -81,6 +81,17 @@ Known state of `kunenatex` before the rework: enabled on J5 the posts are replac
 - Existing findings are in `qa/phpstan-baseline-j{5,6}.neon`. New code must not add entries. After fixing some run
   `dev/qa.sh baseline` and commit the smaller baseline. Goal for 3.0.0: both empty.
 
+## Libraries
+
+MathJax, its fonts and KaTeX are pinned only in `package.json`. To update: change the versions there, then
+`npm install --ignore-scripts && node dev/libraries.mjs`. It copies the files to `src/media/{mathjax,katex}` and writes
+versions, CDN URLs and checksums into `joomla.asset.json`, the manifests and `kunenatex.php`. Never edit those by hand,
+GitHub Actions checks it (`--check`).
+- Local MathJax must not contact any other server. `mathjax-local.js` points it to the shipped fonts (the default is
+  jsDelivr). Verify in a browser after every update.
+- Only the CHTML output is shipped, the SVG output would add 10 MB of fonts.
+- `mhchem`, `dsfont`, `bbm` and `bboldx` need their own font packages, same version as MathJax.
+
 ## Branches & release
 
 Same workflow as SchuWeb Sitemap: a branch per change off `main` (`feature/…`, `fix/…`), PR, then fast-forward into

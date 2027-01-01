@@ -1,0 +1,5 @@
+# PHPStan for the TeX Tools: run dev/qa.sh phpstan (it adds the shared settings of SchuWeb Sitemap).
+# Kunena is only scanned. dev/qa.sh downloads it (EXT_PATH).
+parameters:
+    scanDirectories:
+        - %env.EXT_PATH%/libraries/kunena

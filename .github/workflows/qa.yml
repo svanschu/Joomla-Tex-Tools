@@ -1,0 +1,79 @@
+name: QA
+
+# Runs dev/qa.sh, which uses the shared checks of SchuWeb Sitemap (checked out next to this repo).
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  # PRs from forks; branches of this repo are already covered by push
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QA_NATIVE: 1
+  QA_CORE: ${{ github.workspace }}/SchuWeb-Sitemap
+
+defaults:
+  run:
+    working-directory: tex-tools
+
+jobs:
+  lint:
+    name: php -l (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: tex-tools
+      - uses: actions/checkout@v5
+        with:
+          repository: svanschu/SchuWeb-Sitemap
+          path: SchuWeb-Sitemap
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - run: dev/qa.sh lint
+
+  static:
+    name: PHPCompatibility + PHPStan (Joomla ${{ matrix.joomla }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        joomla: ['5', '6']
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: tex-tools
+      - uses: actions/checkout@v5
+        with:
+          repository: svanschu/SchuWeb-Sitemap
+          path: SchuWeb-Sitemap
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - uses: actions/cache@v6
+        with:
+          path: SchuWeb-Sitemap/vendor
+          key: vendor-${{ hashFiles('SchuWeb-Sitemap/composer.lock') }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/schuweb-qa
+          key: joomla-${{ matrix.joomla }}-${{ github.run_id }}
+          restore-keys: joomla-${{ matrix.joomla }}-
+      - run: dev/qa.sh compat
+        if: matrix.joomla == '6'
+      - run: dev/qa.sh phpstan ${{ matrix.joomla }}

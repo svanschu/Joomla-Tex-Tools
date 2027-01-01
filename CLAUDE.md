@@ -19,7 +19,8 @@ src/media/{mathjax,katex} the libraries, shared by both plugins; builder.xml cop
 builder.xml               Phing build, one zip per plugin
 update_jatex.xml, update/ update feeds (see "Branches & release")
 changelog_jatex.xml       Joomla changelog feed
-dev/                      setup-dev-container.sh, fixture.sh + fixture.sql / cleanup.sql (test data)
+dev/                      setup-dev-container.sh, qa.sh (static checks), fixture.sh + fixture.sql / cleanup.sql (test data)
+qa/                       PHPStan settings and baselines
 ```
 
 ## Compatibility rules (target: J5.4 + J6, PHP 8.1 – 8.5, Kunena 6.4 + 7.1)
@@ -71,6 +72,15 @@ Containers are not always running: ask before starting them. `podman-compose up 
 Known state of `kunenatex` before the rework: enabled on J5 the posts are replaced by "Rendering Error" (class
 `KunenaForum` not found), on J6 the whole forum answers HTTP 500 (class `JURI` not found). Therefore it is disabled.
 
+## Static checks
+
+`dev/qa.sh` (podman, no running dev stack needed) calls the shared `dev/qa.sh` of SchuWeb Sitemap (`QA_CORE`, default
+`~/Git/SchuWeb-Sitemap`) in its plugin mode. GitHub Actions runs the same on every push (`.github/workflows/qa.yml`).
+- `lint` (PHP 8.1 – 8.5), `compat` (PHPCompatibility), `phpstan [5|6]` (level 3 + deprecation rules; Joomla 5 with
+  Kunena 6.4, Joomla 6 with Kunena 7.1; the Kunena versions are pinned in `dev/qa.sh`).
+- Existing findings are in `qa/phpstan-baseline-j{5,6}.neon`. New code must not add entries. After fixing some run
+  `dev/qa.sh baseline` and commit the smaller baseline. Goal for 3.0.0: both empty.
+
 ## Branches & release
 
 Same workflow as SchuWeb Sitemap: a branch per change off `main` (`feature/…`, `fix/…`), PR, then fast-forward into
@@ -85,5 +95,6 @@ So a release updates the feeds on both branches. `master` is otherwise legacy an
 unlock it for the push. In the feeds: tags have no `v` prefix in the download URL, and `targetplatform` is a regular
 expression matched against the start of the full version (`5\.[0-9]+`, not `5.0`).
 
-Build until the repo has its own tooling: `~/Git/SchuWeb-Sitemap/dev/build.sh X.Y.Z <this repo>`.
+Build: `~/Git/SchuWeb-Sitemap/dev/build.sh X.Y.Z` from this repo (Phing in a container) → `../packages/JoomTexApps/`.
+`0.0.0` for test builds, delete the zips afterwards.
 Released zips are archived in `~/Dokumente/SchuWebExt/releases/{jatex,katex}/`.

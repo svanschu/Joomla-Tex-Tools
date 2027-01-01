@@ -1,0 +1,139 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '''
+				#^Call to deprecated method addScript\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>registerAndUseScript\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 2
+			path: ../src/plugins/jatex/src/Extension/JaTeX.php
+
+		-
+			message: '''
+				#^Call to deprecated method addScriptDeclaration\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>addInlineScript\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: ../src/plugins/jatex/src/Extension/JaTeX.php
+
+		-
+			message: '''
+				#^Call to deprecated method addStyleDeclaration\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>addInlineStyle\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: ../src/plugins/jatex/src/Extension/JaTeX.php
+
+		-
+			message: '''
+				#^Call to deprecated method getDocument\(\) of class Joomla\\CMS\\Factory\:
+				4\.3 will be removed in 6\.0
+				             Use the document service in the DI container or get from the application object
+				             Example\:
+				             Factory\:\:getApplication\(\)\-\>getDocument\(\);$#
+			'''
+			identifier: staticMethod.deprecated
+			count: 2
+			path: ../src/plugins/jatex/src/Extension/JaTeX.php
+
+		-
+			message: '''
+				#^Call to deprecated method addScript\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>registerAndUseScript\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 3
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '''
+				#^Call to deprecated method addScriptDeclaration\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>addInlineScript\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '''
+				#^Call to deprecated method addStyleDeclaration\(\) of class Joomla\\CMS\\Document\\Document\:
+				4\.3 will be removed in 7\.0
+				             Use WebAssetManager
+				             Example\: \$wa\-\>addInlineStyle\(\.\.\.\);$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '''
+				#^Call to deprecated method getDocument\(\) of class Joomla\\CMS\\Factory\:
+				4\.3 will be removed in 6\.0
+				             Use the document service in the DI container or get from the application object
+				             Example\:
+				             Factory\:\:getApplication\(\)\-\>getDocument\(\);$#
+			'''
+			identifier: staticMethod.deprecated
+			count: 2
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Call to method addWrapSelectionAction\(\) on an unknown class KunenaBbcodeEditorButton\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Call to static method base\(\) on an unknown class JURI\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Call to static method getTemplate\(\) on an unknown class KunenaFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Call to static method version\(\) on an unknown class KunenaForum\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Constant BBCODE_CHECK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Constant BBCODE_MODE_CALLBACK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Constant BBCODE_VERBATIM not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php
+
+		-
+			message: '#^Instantiated class KunenaBbcodeEditorButton not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../src/plugins/kunenatex/kunenatex.php

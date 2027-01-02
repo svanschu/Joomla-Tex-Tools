@@ -103,6 +103,12 @@ on a cache hit the content plugins are not loaded, so no other event of this plu
 MathJax for formulas next to the article (title, modules) on uncached pages. With `caching` on, MathJax is therefore
 loaded on every article page. Test changes with caching 0, 1 and 2, each with a second request.
 
+## Kunena editors
+
+Kunena 6.4 and 7.1 bring CKEditor 4 (default) and SCEditor, chosen in the template settings. `js/editor.js` adds the
+button to both. Kunena itself has no preview of messages any more, so the button opens a dialog with its own preview.
+SCEditor only starts after the template settings were saved once (Kunena needs `editorButtons` in `params.ini`).
+
 ## Branches & release
 
 Same workflow as SchuWeb Sitemap: a branch per change off `main` (`feature/…`, `fix/…`), PR, then fast-forward into

@@ -6,12 +6,16 @@
         <addition>
             <item>KaTeX as second renderer</item>
             <item>Setting for formulas with $…$, off for new installations</item>
+            <item>Button for CKEditor and SCEditor with a preview of the formula</item>
             <item>Changelog</item>
         </addition>
+        <fix>
+            <item>CKEditor added [/i] or [/b] to a message when a formula contained [i] or [b], like x[i]</item>
+        </fix>
         <change>
             <item>Rebuilt for Joomla 5.4 and 6, Kunena 6.4 and 7.1</item>
             <item>MathJax 4.1.3, the local copy brings its own fonts</item>
-            <item>MathJax is only loaded where a formula is shown</item>
+            <item>MathJax is only loaded where a formula is shown or written</item>
         </change>
         <remove>
             <item>MimeTeX, the settings "MimeTeX" and "both" become MathJax</item>

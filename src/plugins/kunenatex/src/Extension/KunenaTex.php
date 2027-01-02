@@ -16,6 +16,7 @@ namespace SchuWeb\Plugin\Kunena\KunenaTex\Extension;
 
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Event\Application\BeforeCompileHeadEvent;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
@@ -102,7 +103,8 @@ final class KunenaTex extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * Requests MathJax for formulas in the short form, which do not need the tag
+     * Requests what the callback of the tag can not know: MathJax for formulas in the short form, which do not need the
+     * tag, and the button on pages with an editor
      *
      * @param   BeforeCompileHeadEvent  $event  The onBeforeCompileHead event
      *
@@ -116,14 +118,54 @@ final class KunenaTex extends CMSPlugin implements SubscriberInterface
         $document = $event->getDocument();
 
         if (
-            $app->isClient('site')
-            && $document instanceof HtmlDocument
-            && $app->getInput()->get('option') === 'com_kunena'
-            && $this->isMathJax()
-            && $this->hasShortForm($this->flatten($document->getBuffer()))
+            !$app->isClient('site')
+            || !$document instanceof HtmlDocument
+            || $app->getInput()->get('option') !== 'com_kunena'
         ) {
+            return;
+        }
+
+        if ($this->addEditorButton($document)) {
+            // For the preview
+            $this->useLibrary();
+        } elseif ($this->isMathJax() && $this->hasShortForm($this->flatten($document->getBuffer()))) {
             $this->useLibrary();
         }
+    }
+
+    /**
+     * Adds the button to the editor of the page
+     *
+     * @param   HtmlDocument  $document  The document
+     *
+     * @return  bool  Whether the page has an editor
+     *
+     * @since   __BUMP_VERSION__
+     */
+    private function addEditorButton(HtmlDocument $document): bool
+    {
+        $wa = $document->getWebAssetManager();
+
+        // CKEditor, and SCEditor in Kunena's debug mode and without it
+        $editors = array_filter(
+            ['ckeditor', 'sceditor/bbcode', 'sceditor/sceditor_bbcode_min'],
+            static fn (string $name): bool => $wa->assetExists('script', $name) && $wa->isAssetActive('script', $name)
+        );
+
+        if (!$editors) {
+            return false;
+        }
+
+        $this->loadLanguage();
+
+        foreach (['BUTTON', 'FORMULA', 'PREVIEW', 'INSERT', 'CANCEL'] as $key) {
+            Text::script('PLG_KUNENATEX_EDITOR_' . $key);
+        }
+
+        $wa->registerAndUseStyle('plg_kunenatex.editor', 'plg_kunenatex/editor.css')
+            ->registerAndUseScript('plg_kunenatex.editor', 'plg_kunenatex/editor.js', [], [], ['core', ...$editors]);
+
+        return true;
     }
 
     /**

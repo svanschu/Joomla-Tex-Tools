@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_kunenatex",
+  "version": "sw.build.version",
+  "description": "SchuWeb TeX Tools",
+  "license": "GPL-3.0-or-later",
+  "assets": [
+    {
+      "name": "plg_kunenatex.mathjax.config",
+      "type": "script",
+      "uri": "plg_kunenatex/kunenatex.js",
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
+      "name": "plg_kunenatex.mathjax.config.local",
+      "type": "script",
+      "uri": "plg_kunenatex/mathjax-local.js",
+      "dependencies": [
+        "plg_kunenatex.mathjax.config"
+      ]
+    },
+    {
+      "name": "plg_kunenatex.mathjax",
+      "type": "script",
+      "uri": "plg_kunenatex/mathjax/tex-mml-chtml.js",
+      "attributes": {
+        "id": "MathJax-script",
+        "defer": true
+      },
+      "version": "4.1.3",
+      "dependencies": [
+        "plg_kunenatex.mathjax.config.local"
+      ]
+    },
+    {
+      "name": "plg_kunenatex.mathjax.cdn",
+      "type": "script",
+      "uri": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js",
+      "attributes": {
+        "id": "MathJax-script",
+        "async": true,
+        "crossorigin": "anonymous",
+        "integrity": "sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
+      },
+      "version": "4.1.3",
+      "dependencies": [
+        "plg_kunenatex.mathjax.config"
+      ]
+    },
+    {
+      "name": "plg_kunenatex.katex.js",
+      "type": "script",
+      "uri": "plg_kunenatex/katex.min.js",
+      "version": "0.19.6"
+    },
+    {
+      "name": "plg_kunenatex.katex.css",
+      "type": "style",
+      "uri": "plg_kunenatex/katex.min.css",
+      "version": "0.19.6"
+    },
+    {
+      "name": "plg_kunenatex.katex.js.cdn",
+      "type": "script",
+      "uri": "https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js",
+      "version": "0.19.6",
+      "attributes": {
+        "crossorigin": "anonymous",
+        "integrity": "sha384-XiaKOUE+Icv8TQR/khDY2VqGlKBvSNShT4Fj7d5e+K0XvRjP1jhIpNN18oG+Vvd/"
+      }
+    },
+    {
+      "name": "plg_kunenatex.katex.css.cdn",
+      "type": "style",
+      "uri": "https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css",
+      "version": "0.19.6",
+      "attributes": {
+        "crossorigin": "anonymous",
+        "integrity": "sha384-BEr4uE5jhhMZajMxrUuiDsUH3oYU4Sa5CAHJFgwRcgDPPGPQYWen85GahgSWzGOr"
+      }
+    },
+    {
+      "name": "plg_kunenatex.katexdo.js",
+      "type": "script",
+      "uri": "plg_kunenatex/katexdo.js"
+    }
+  ]
+}

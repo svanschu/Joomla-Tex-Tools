@@ -50,8 +50,8 @@ Containers are not always running: ask before starting them. `podman-compose up 
 
 | Joomla | PHP | Kunena | Web | MariaDB (host) | Xdebug | Web root |
 |--------|-----|--------|-----|----------------|--------|----------|
-| 5.4.12 | 8.3 | 6.4.22 | http://localhost:43410 | 43411 | 9024 | `container/dev/j5/html` |
-| 6.2.2  | 8.4 | 7.1.4  | http://localhost:43420 | 43421 | 9025 | `container/dev/j6/html` |
+| 5.4.12 | 8.3 | 6.4.23 | http://localhost:43410 | 43411 | 9024 | `container/dev/j5/html` |
+| 6.2.2  | 8.4 | 7.1.5  | http://localhost:43420 | 43421 | 9025 | `container/dev/j6/html` |
 
 - Backend login `admin` / `jdevadminpw1` (dev only). DB `jdevdb`, `jdev` / `jdevpw`, prefix `jos_`:
   `mariadb -h127.0.0.1 -P43421 -ujdev -pjdevpw jdevdb`. Debug mode + maximum error reporting are on.
@@ -69,8 +69,12 @@ Containers are not always running: ask before starting them. `podman-compose up 
 - Article 9001: no formula. Must not load any TeX script while Joomla's cache is off (2.1.0 does).
 - Forum 9001, topic 9000: `[tex]` with special characters, with BBCode and a smiley inside, with HTML (must stay text).
 
-Known state of `kunenatex` before the rework: enabled on J5 the posts are replaced by "Rendering Error" (class
-`KunenaForum` not found), on J6 the whole forum answers HTTP 500 (class `JURI` not found). Therefore it is disabled.
+## kunenatex
+
+- Kunena 7 dispatches `onKunenaBbcodeConstruct` with the named argument `this`, Kunena 6.4 with a positional one.
+- The formulas come from visitors. Kunena escapes the text of the tag (verbatim), MathJax runs with `ui/safe`
+  (`\style`, `\href`), KaTeX without `trust` and without shared macros. Check hostile formulas after library updates.
+- Kunena parses messages also for mails and feeds, there is no HTML document then.
 
 ## Static checks
 
@@ -78,14 +82,13 @@ Known state of `kunenatex` before the rework: enabled on J5 the posts are replac
 `~/Git/SchuWeb-Sitemap`) in its plugin mode. GitHub Actions runs the same on every push (`.github/workflows/qa.yml`).
 - `lint` (PHP 8.1 – 8.5), `compat` (PHPCompatibility), `phpstan [5|6]` (level 3 + deprecation rules; Joomla 5 with
   Kunena 6.4, Joomla 6 with Kunena 7.1; the Kunena versions are pinned in `dev/qa.sh`).
-- Existing findings are in `qa/phpstan-baseline-j{5,6}.neon`. New code must not add entries. After fixing some run
-  `dev/qa.sh baseline` and commit the smaller baseline. Goal for 3.0.0: both empty.
+- The baselines `qa/phpstan-baseline-j{5,6}.neon` are empty and stay empty.
 
 ## Libraries
 
 MathJax, its fonts and KaTeX are pinned only in `package.json`. To update: change the versions there, then
 `npm install --ignore-scripts && node dev/libraries.mjs`. It copies the files to `src/media/{mathjax,katex}` and writes
-versions, CDN URLs and checksums into `joomla.asset.json`, the manifests and `kunenatex.php`. Never edit those by hand,
+versions, CDN URLs and checksums into `joomla.asset.json` and the manifests. `mathjax-local.js` is copied from JaTeX. Never edit those by hand,
 GitHub Actions checks it (`--check`).
 - Local MathJax must not contact any other server. `mathjax-local.js` points it to the shipped fonts (the default is
   jsDelivr). Verify in a browser after every update.
@@ -103,6 +106,8 @@ loaded on every article page. Test changes with caching 0, 1 and 2, each with a 
 
 Same workflow as SchuWeb Sitemap: a branch per change off `main` (`feature/…`, `fix/…`), PR, then fast-forward into
 `main` (`git push origin <branch>:main`), no GitHub merge buttons, signed commits with `--signoff`.
+Fixed issues are named with `Closes #N` in the commit message and the PR, one keyword per issue. Issues and PRs belong to
+the milestone of the version.
 
 Which feed an installed version reads (checked in the released zips, the git tags differ):
 - JaTeX 1.4.0 – 2.0.0: `update/jatex.xml` on **`master`**

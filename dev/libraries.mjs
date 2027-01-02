@@ -94,37 +94,34 @@ const replace = (text, pattern, replacement) => {
     return text.replace(pattern, replacement);
 };
 
-const cdn = {
-    'plg_jatex.mathjax.cdn': [mathjax, `mathjax@${mathjax}/tex-mml-chtml.js`, 'mathjax/tex-mml-chtml.js'],
-    'plg_jatex.katex.js.cdn': [katex, `katex@${katex}/dist/katex.min.js`, 'katex/dist/katex.min.js'],
-    'plg_jatex.katex.css.cdn': [katex, `katex@${katex}/dist/katex.min.css`, 'katex/dist/katex.min.css'],
-};
-const local = {
-    'plg_jatex.mathjax': mathjax,
-    'plg_jatex.katex.js': katex,
-    'plg_jatex.katex.css': katex,
-};
+for (const plugin of ['plg_jatex', 'plg_kunenatex']) {
+    const cdn = {
+        mathjax: [mathjax, `mathjax@${mathjax}/tex-mml-chtml.js`, 'mathjax/tex-mml-chtml.js'],
+        'katex.js': [katex, `katex@${katex}/dist/katex.min.js`, 'katex/dist/katex.min.js'],
+        'katex.css': [katex, `katex@${katex}/dist/katex.min.css`, 'katex/dist/katex.min.css'],
+    };
+    update(`src/media/${plugin}/joomla.asset.json`, text => {
+        const json = JSON.parse(text);
+        const asset = name => json.assets.find(entry => entry.name === `${plugin}.${name}`)
+            ?? (() => { throw new Error(`asset ${plugin}.${name} not found in joomla.asset.json`); })();
+        for (const [name, [number, url, file]] of Object.entries(cdn)) {
+            asset(name).version = number;
+            const remote = asset(`${name}.cdn`);
+            remote.uri = `https://cdn.jsdelivr.net/npm/${url}`;
+            remote.version = number;
+            remote.attributes = {...remote.attributes, crossorigin: 'anonymous', integrity: sri(file)};
+        }
+        return JSON.stringify(json, null, 2) + '\n';
+    });
+}
+for (const plugin of ['jatex', 'kunenatex']) {
+    update(`src/plugins/${plugin}/${plugin}.xml`, text => [['mathjaxinfo', mathjax], ['katexinfo', katex]].reduce(
+        (xml, [field, number]) => replace(xml, new RegExp(`(name="${field}"[^>]*description=")[^"]*`), `$1${number}`), text));
+}
 
-update('src/media/plg_jatex/joomla.asset.json', text => {
-    const json = JSON.parse(text);
-    const asset = name => json.assets.find(entry => entry.name === name)
-        ?? (() => { throw new Error(`asset ${name} not found in joomla.asset.json`); })();
-    for (const [name, number] of Object.entries(local)) {
-        asset(name).version = number;
-    }
-    for (const [name, [number, url, file]] of Object.entries(cdn)) {
-        asset(name).uri = `https://cdn.jsdelivr.net/npm/${url}`;
-        asset(name).version = number;
-        asset(name).attributes = {...asset(name).attributes, crossorigin: 'anonymous', integrity: sri(file)};
-    }
-    return JSON.stringify(json, null, 2) + '\n';
-});
-update('src/plugins/jatex/jatex.xml', text => [['mathjaxinfo', mathjax], ['katexinfo', katex]].reduce(
-    (xml, [field, number]) => replace(xml, new RegExp(`(name="${field}"[^>]*description=")[^"]*`), `$1${number}`), text));
-update('src/plugins/kunenatex/kunenatex.xml', text =>
-    replace(text, /(name="mathjaxinfo"[^>]*description=")[^"]*/, `$1${mathjax}`));
-update('src/plugins/kunenatex/kunenatex.php', text =>
-    replace(text, /npm\/mathjax@[^"']*/, `npm/mathjax@${mathjax}/tex-mml-chtml.js`));
+// 3. the settings for the local copy are the same in both plugins, JaTeX has the original
+update('src/media/plg_kunenatex/js/mathjax-local.js', () =>
+    readFileSync(join(media, 'plg_jatex/js/mathjax-local.js'), 'utf8'));
 
 console.log(`MathJax ${mathjax}, KaTeX ${katex}`);
 if (differences.length) {

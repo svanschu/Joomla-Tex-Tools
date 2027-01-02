@@ -114,6 +114,35 @@
                     <include name="**"/>
                 </fileset>
         </copy>
+        <delete>
+            <!-- only the links to the library, katexdo.js is the plugin's own script -->
+            <fileset dir="${builddir}/tmp/katex/media/plg_kunenatex/js">
+                <include name="katex.js" />
+                <include name="katex.min.js" />
+            </fileset>
+        </delete>
+        <copy todir="${builddir}/tmp/katex/media/plg_kunenatex/js/" >
+                <fileset dir="${media}/katex">
+                    <include name="katex*.js"/>
+                    <include name="katex.LICENSE.txt"/>
+                </fileset>
+        </copy>
+        <delete>
+            <fileset dir="${builddir}/tmp/katex/media/plg_kunenatex/css">
+                <include name="katex*.css" />
+                <include name="fonts" />
+            </fileset>
+        </delete>
+        <copy todir="${builddir}/tmp/katex/media/plg_kunenatex/css/" >
+                <fileset dir="${media}/katex">
+                    <include name="katex*.css"/>
+                </fileset>
+        </copy>
+        <copy todir="${builddir}/tmp/katex/media/plg_kunenatex/css/fonts" >
+                <fileset dir="${media}/katex/fonts">
+                    <include name="**"/>
+                </fileset>
+        </copy>
         <echo msg="Copy was successfull" />
         <!-- insert version, build number and date into the xml files -->
         <reflexive>

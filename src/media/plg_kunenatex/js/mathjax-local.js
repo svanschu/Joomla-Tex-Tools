@@ -3,6 +3,7 @@
  * MathJax. Without it MathJax 4 loads its fonts from cdn.jsdelivr.net.
  */
 MathJax.loader = {
+    ...MathJax.loader,
     paths: {
         fonts: '[mathjax]/fonts'
     }

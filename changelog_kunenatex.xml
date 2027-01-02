@@ -1,0 +1,21 @@
+<changelogs>
+    <changelog>
+        <element>kunenatex</element>
+        <type>plugin</type>
+        <version>3.0.0</version>
+        <addition>
+            <item>KaTeX as second renderer</item>
+            <item>Setting for formulas with $…$, off for new installations</item>
+            <item>Changelog</item>
+        </addition>
+        <change>
+            <item>Rebuilt for Joomla 5.4 and 6, Kunena 6.4 and 7.1</item>
+            <item>MathJax 4.1.3, the local copy brings its own fonts</item>
+            <item>MathJax is only loaded where a formula is shown</item>
+        </change>
+        <remove>
+            <item>MimeTeX, the settings "MimeTeX" and "both" become MathJax</item>
+            <item>Support for Joomla 3 and Kunena 5</item>
+        </remove>
+    </changelog>
+</changelogs>

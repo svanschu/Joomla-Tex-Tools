@@ -6,7 +6,7 @@
 #
 # The repo is mounted at /Joomla-Tex-Tools (see podman-compose.yml). Link targets are container paths,
 # so the links dangle on the host but work inside the PHP container. Safe to run repeatedly.
-# JaTeX gets enabled on the first run. The Kunena plugin stays disabled, enable it in the backend.
+# Both plugins get enabled on the first run.
 # Options:
 #   -n   only create the links, do not run the discover install
 set -euo pipefail
@@ -60,5 +60,5 @@ else
     php cli/joomla.php extension:discover:install
     php -r 'require "configuration.php"; $c = new JConfig;
         $d = new mysqli($c->host, $c->user, $c->password, $c->db);
-        $d->query("UPDATE {$c->dbprefix}extensions SET enabled = 1 WHERE type = \"plugin\" AND folder = \"content\" AND element = \"jatex\"");'
+        $d->query("UPDATE {$c->dbprefix}extensions SET enabled = 1 WHERE type = \"plugin\" AND element IN (\"jatex\", \"kunenatex\")");'
 fi

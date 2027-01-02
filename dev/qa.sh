@@ -13,10 +13,10 @@
 # so the result doesn't depend on the dev sites. Raise the versions here after adapting to a new release.
 set -euo pipefail
 
-KUNENA5=6.4.22/pkg_kunena_v6.4.22_2026-12-31.zip
-KUNENA5_SHA=feb36b6b41d1e6fb1101e38e9c610a7fbb7af3ab0185cb6ca0e1f163abd25855
-KUNENA6=7.1.4/pkg_kunena_v7.1.4_2026-12-31.zip
-KUNENA6_SHA=84bd9c8484e9136cd5c52751bb9c1be6d9e109f6fff88663dcc3ab70b34179f8
+KUNENA5=6.4.23/pkg_kunena_v6.4.23_2027-01-01.zip
+KUNENA5_SHA=f96bfea85160e670a17c94151a390276168fb1f3ab67b9275aeef14f3b6c24af
+KUNENA6=7.1.5/pkg_kunena_v7.1.5_2027-01-01.zip
+KUNENA6_SHA=161c1d0c9db82675cf8613703855b5ec9d42daecaa00504d60867c017ef0438e
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 QA_CORE="${QA_CORE:-$HOME/Git/SchuWeb-Sitemap}"

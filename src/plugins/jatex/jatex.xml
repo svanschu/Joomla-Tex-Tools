@@ -3,13 +3,14 @@
     <name>PLG_CONTENT_JATEX</name>
     <author>Sven Schultschik</author>
     <creationDate>sw.build.date</creationDate>
-    <copyright>Copyright (C) 2014 - 2025 Sven Schultschik.</copyright>
+    <copyright>Copyright (C) 2014 - 2027 Sven Schultschik.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>admin@schultschik.de</authorEmail>
     <authorUrl>extensions.schultschik.com</authorUrl>
     <version>sw.build.version</version>
     <description>PLG_CONTENT_JATEX_DESC</description>
     <namespace path="src">SchuWeb\Plugin\Content\JaTeX</namespace>
+    <scriptfile>script.php</scriptfile>
     <files>
         <folder plugin="jatex">services</folder>
         <folder>src</folder>
@@ -35,6 +36,18 @@
                        description="PLG_JATEX_USETEXRENDER_DESC" class="radio btn-group">
                     <option value="mathjax">MathJax</option>
                     <option value="katex">KaTeX</option>
+                </field>
+                <field
+                    name="dollarmath"
+                    type="radio"
+                    default="0"
+                    showon="usetexrender:mathjax"
+                    label="PLG_JATEX_DOLLARMATH"
+                    description="PLG_JATEX_DOLLARMATH_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field 
                     name="mathjaxcdn" 

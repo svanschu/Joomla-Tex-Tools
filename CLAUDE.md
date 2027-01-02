@@ -66,7 +66,7 @@ Containers are not always running: ask before starting them. `podman-compose up 
 `dev/fixture.sh [-c] [5|6]` (from the host, needs the running stack) applies `dev/fixture.sql` after `dev/cleanup.sql`;
 `-c` only removes it. Ids 9000-9099, titles start with `TEX TEST`:
 - Article 9000: block, inline, special characters, invalid TeX, `$…$`, `\(…\)`, prices with `$`.
-- Article 9001: no formula. Must not load any TeX script (2.1.0 does).
+- Article 9001: no formula. Must not load any TeX script while Joomla's cache is off (2.1.0 does).
 - Forum 9001, topic 9000: `[tex]` with special characters, with BBCode and a smiley inside, with HTML (must stay text).
 
 Known state of `kunenatex` before the rework: enabled on J5 the posts are replaced by "Rendering Error" (class
@@ -91,6 +91,13 @@ GitHub Actions checks it (`--check`).
   jsDelivr). Verify in a browser after every update.
 - Only the CHTML output is shipped, the SVG output would add 10 MB of fonts.
 - `mhchem`, `dsfont`, `bbm` and `bboldx` need their own font packages, same version as MathJax.
+
+## JaTeX and the Joomla cache
+
+Assets and script options have to be requested in `onContentPrepare`. Joomla stores them with the cached view or module;
+on a cache hit the content plugins are not loaded, so no other event of this plugin runs. `onBeforeCompileHead` only adds
+MathJax for formulas next to the article (title, modules) on uncached pages. With `caching` on, MathJax is therefore
+loaded on every article page. Test changes with caching 0, 1 and 2, each with a second request.
 
 ## Branches & release
 

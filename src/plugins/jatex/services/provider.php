@@ -1,7 +1,7 @@
 <?php
 /**
  * @version     sw.build.version
- * @copyright   Copyright (C) 2014 - 2025 Sven Schultschik. All rights reserved
+ * @copyright   Copyright (C) 2014 - 2027 Sven Schultschik. All rights reserved
  * @license     GPL-3.0-or-later
  * @author      Sven Schultschik (extensions@schultschik.de)
  * @link        extensions.schultschik.de
@@ -12,10 +12,8 @@
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
-use Joomla\CMS\WebAsset\WebAssetRegistry;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
-use Joomla\Event\DispatcherInterface;
 use SchuWeb\Plugin\Content\JaTeX\Extension\JaTeX;
 
 /**
@@ -38,16 +36,8 @@ return new class () implements ServiceProviderInterface {
         $container->set(
             PluginInterface::class,
             function (Container $container) {
-
-                $config  = (array) PluginHelper::getPlugin('content', 'jatex');
-                $subject = $container->get(DispatcherInterface::class);
-                $app     = Factory::getApplication();
-
-                $plugin = new JaTeX($subject, $config);
-                $plugin->setApplication($app);
-
-                $wa = $container->get(WebAssetRegistry::class);
-                $wa->addRegistryFile('media/plg_jatex/joomla.asset.json');
+                $plugin = new JaTeX((array) PluginHelper::getPlugin('content', 'jatex'));
+                $plugin->setApplication(Factory::getApplication());
 
                 return $plugin;
             }

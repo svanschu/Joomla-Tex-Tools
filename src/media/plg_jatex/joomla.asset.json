@@ -1,14 +1,17 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "plg_jatex",
-  "version": "2.1.0",
+  "version": "sw.build.version",
   "description": "SchuWeb TeX Tools",
-  "license": "GPL-2.0-or-later",
+  "license": "GPL-3.0-or-later",
   "assets": [
     {
       "name": "plg_jatex.mathjax.config",
       "type": "script",
-      "uri": "plg_jatex/jatex.js"
+      "uri": "plg_jatex/jatex.js",
+      "dependencies": [
+        "core"
+      ]
     },
     {
       "name": "plg_jatex.mathjax.config.local",

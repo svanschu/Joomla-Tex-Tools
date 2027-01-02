@@ -1,10 +1,11 @@
 # Joomla TeX Tools
 
-Two Joomla plugins that render LaTeX, released together from this repo:
+Two Joomla plugins that render LaTeX, developed here together and released independently of each other:
 - **JaTeX** (`plugins/content/jatex`): `{jatex}…{/jatex}` in articles, `{jatex options:inline}` within a sentence.
   Renderer: MathJax or KaTeX, local files or CDN. Namespace `SchuWeb\Plugin\Content\JaTeX`.
 - **KaTeX** (`plugins/kunena/kunenatex`, element `kunenatex`): `[tex]…[/tex]` in the Kunena forum. The name is the
-  plugin's, it renders with MathJax and has nothing to do with the KaTeX library. Last release 1.4.0 (Joomla 3).
+  plugin's, it renders with MathJax or the KaTeX library. Namespace `SchuWeb\Plugin\Kunena\KunenaTex`. Last release
+  1.4.0 (Joomla 3).
 
 Latest release 2.1.0 (JaTeX only, J4 + J5). Work in progress: **3.0.0** = both plugins for Joomla 5.4 + 6, J4 dropped.
 
@@ -12,14 +13,14 @@ Latest release 2.1.0 (JaTeX only, J4 + J5). Work in progress: **3.0.0** = both p
 
 ```
 src/plugins/jatex/        content plugin (manifest jatex.xml, services/, src/Extension/, language/)
-src/plugins/kunenatex/    Kunena plugin, still the old structure without namespace
+src/plugins/kunenatex/    Kunena plugin, same structure
 src/media/plg_jatex/      js/css + joomla.asset.json; katex and mathjax are symlinks to the folders below
-src/media/plg_kunenatex/  js
+src/media/plg_kunenatex/  the same for the Kunena plugin
 src/media/{mathjax,katex} the libraries, shared by both plugins; builder.xml copies them into the zips
-builder.xml               Phing build, one zip per plugin
+builder.xml               Phing build, one target per plugin; called by dev/build.sh
 update_jatex.xml, update/ update feeds (see "Branches & release")
-changelog_jatex.xml       Joomla changelog feed
-dev/                      setup-dev-container.sh, qa.sh (static checks), fixture.sh + fixture.sql / cleanup.sql (test data)
+changelog_*.xml           Joomla changelog feeds, one per plugin
+dev/                      build.sh, libraries.mjs, setup-dev-container.sh, qa.sh (static checks), fixture.sh + fixture.sql / cleanup.sql (test data)
 qa/                       PHPStan settings and baselines
 ```
 
@@ -118,6 +119,16 @@ So a release updates the feeds on both branches. `master` is otherwise legacy an
 unlock it for the push. In the feeds: tags have no `v` prefix in the download URL, and `targetplatform` is a regular
 expression matched against the start of the full version (`5\.[0-9]+`, not `5.0`).
 
-Build: `~/Git/SchuWeb-Sitemap/dev/build.sh X.Y.Z` from this repo (Phing in a container) → `../packages/JoomTexApps/`.
-`0.0.0` for test builds, delete the zips afterwards.
+### Independent releases
+
+JaTeX and kunenatex have their own versions. A fix in one does not need a release of the other. A library update
+(`src/media/{mathjax,katex}`) reaches both, so check whether both need a release.
+- Milestones: `JaTeX X.Y.Z` and `KaTeX X.Y.Z`. A change for both goes to the JaTeX milestone.
+- `__BUMP_VERSION__`: replace it only in the files of the plugin that is released.
+- Build: `dev/build.sh jatex X.Y.Z` or `dev/build.sh kunenatex X.Y.Z` → `../packages/JoomTexApps/`. Without a version it
+  is a test build (0.0.0), `all` builds both; delete the test zips afterwards.
+- Tag and GitHub release: `jatex-X.Y.Z` or `kunenatex-X.Y.Z`, with only the zip of that plugin. Tags up to 2.1.0 have no
+  prefix, their download links stay as they are.
+- Only the feed and changelog of the released plugin change.
+
 Released zips are archived in `~/Dokumente/SchuWebExt/releases/{jatex,katex}/`.

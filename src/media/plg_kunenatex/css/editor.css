@@ -1,0 +1,38 @@
+.kunenatex-dialog {
+    width: min(40rem, 90vw);
+    border: 1px solid #8888;
+    border-radius: .5rem;
+    padding: 1rem;
+}
+
+.kunenatex-dialog::backdrop {
+    background: #0008;
+}
+
+.kunenatex-dialog textarea {
+    font-family: monospace;
+}
+
+.kunenatex-dialog p {
+    margin: 1rem 0 0;
+}
+
+.kunenatex-preview {
+    min-height: 5rem;
+    max-height: 40vh;
+    overflow: auto;
+}
+
+.kunenatex-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+.cke_button__kunenatex_icon {
+    background-size: 16px !important;
+}
+
+.sceditor-button-tex div {
+    background: url("../images/tex.png") center / 16px no-repeat;
+}
